@@ -3,10 +3,14 @@
 A liquid staking protocol for Stellar (XLM) built on Soroban. Users stake XLM to receive sXLM, participate in validator delegation, and access lending, liquidity pools, governance, and leverage features.
 
 ---
+
 ## Live links
-Deployed live link - https://stellofi.vercel.app/
-Live Video Link - https://x.com/stello_fi/status/2026176292203405473?s=20
-Live status - https://x.com/stello_fi
+
+- Deployed live link (Mainnet) — https://stello-mainnet.vercel.app/
+- Live status — https://x.com/stello_fi
+- Twitter/X launch post — https://x.com/i/status/2078727429351416067
+- Demo video — https://youtu.be/RfuaN6Cvu6g
+
 ## Architecture
 
 The project is a monorepo with three main components:
@@ -17,33 +21,94 @@ The project is a monorepo with three main components:
 | **backend** | Node.js API and off-chain services. Handles indexing, validators, rewards, risk, and keeper logic. |
 | **frontend** | React SPA. Stake, withdraw, validators, analytics, lending, liquidity, governance, leverage, restaking. |
 
-- **Chain:** Stellar (Soroban). Default configuration targets Stellar Testnet.
+- **Chain:** Stellar (Soroban). Core staking flow is live on **Stellar Mainnet**.
 - **Data:** PostgreSQL (Prisma) for validators, metrics, withdrawals, positions, governance; Redis for event bus.
 - **Wallet:** Stellar Freighter (frontend); backend uses admin keypair for contract interactions.
 
 ---
 
-## Deployed contract addresses
+## Deployed contract addresses (Mainnet)
 
-| Contract | Address |
-|----------|---------|
-| sXLM Token | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` |
-| Staking | `CDYXKWVDGEVA6OSIGN7GRAPPRN6AKID35OJL5ZZQIBCMECZ35KGL45PS` |
-| LP Pool | `CAW2DRMOI3CCJWKVMEUWYJUEQHXB4S4DR72HNL2DWQCMQQUH3LFFVLHV` |
-| Lending | `CAOWXZ6BWA2ZYY7GHD75OFKADKUJS4WCKPDYGGXULQWFJRB55TXAQNJG` |
-| Governance | `CB7LV3FBQ7US26GVC7SM7RMX22IEEHAEUL7V3TDDWM32DHA5TDFDDEP4` |
+| Contract | Address | Explorer |
+|----------|---------|----------|
+| sXLM Token | `CDWCHBTYGG4BBHZ6XTON4B7PKZG3LPFRJBF7DER2HJ4IQQZQOF675NY2` | [View ↗](https://stellar.expert/explorer/public/contract/CDWCHBTYGG4BBHZ6XTON4B7PKZG3LPFRJBF7DER2HJ4IQQZQOF675NY2) |
+| Staking | `CAZX5E745IU525X6ZVFZCVWFXLRDGYAMYC7EALBAUHHW74HTLCBMQDAM` | [View ↗](https://stellar.expert/explorer/public/contract/CAZX5E745IU525X6ZVFZCVWFXLRDGYAMYC7EALBAUHHW74HTLCBMQDAM) |
+
+> LP Pool, Lending, and Governance contracts are built and verified on testnet. Mainnet
+> deployment for these is planned for the next cycle as adoption and treasury grow.
+
+### Verified end-to-end on mainnet
+
+The full stake → unstake → claim lifecycle has been tested live on mainnet:
+
+| Action | Transaction |
+|---|---|
+| Deposit (stake XLM, mint sXLM) | [View ↗](https://stellar.expert/explorer/public/tx/ac32214235228ec0560a56297df5f1afd385b9aba0ed361c593763a777d84a9f) |
+| Request withdrawal (burn sXLM) | [View ↗](https://stellar.expert/explorer/public/tx/7ed360616ea060054abb3bfa56b22261f3b340ccddb17337dce61bb484eb6965) |
+| Claim withdrawal (receive XLM back) | Confirmed on-chain — see [Staking contract activity ↗](https://stellar.expert/explorer/public/contract/CAZX5E745IU525X6ZVFZCVWFXLRDGYAMYC7EALBAUHHW74HTLCBMQDAM) |
 
 Backend `.env`:
 
 ```
-SXLM_TOKEN_CONTRACT_ID=CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA
-STAKING_CONTRACT_ID=CDYXKWVDGEVA6OSIGN7GRAPPRN6AKID35OJL5ZZQIBCMECZ35KGL45PS
-LP_POOL_CONTRACT_ID=CAW2DRMOI3CCJWKVMEUWYJUEQHXB4S4DR72HNL2DWQCMQQUH3LFFVLHV
-LENDING_CONTRACT_ID=CAOWXZ6BWA2ZYY7GHD75OFKADKUJS4WCKPDYGGXULQWFJRB55TXAQNJG
-GOVERNANCE_CONTRACT_ID=CB7LV3FBQ7US26GVC7SM7RMX22IEEHAEUL7V3TDDWM32DHA5TDFDDEP4
+STELLAR_NETWORK=mainnet
+STELLAR_RPC_URL=https://mainnet.sorobanrpc.com
+STELLAR_HORIZON_URL=https://horizon.stellar.org
+STELLAR_NETWORK_PASSPHRASE=Public Global Stellar Network ; September 2015
+
+SXLM_TOKEN_CONTRACT_ID=CDWCHBTYGG4BBHZ6XTON4B7PKZG3LPFRJBF7DER2HJ4IQQZQOF675NY2
+STAKING_CONTRACT_ID=CAZX5E745IU525X6ZVFZCVWFXLRDGYAMYC7EALBAUHHW74HTLCBMQDAM
+LENDING_CONTRACT_ID=
+LP_POOL_CONTRACT_ID=
+GOVERNANCE_CONTRACT_ID=
 ```
 
-For the frontend, set the same IDs with the `VITE_` prefix (e.g. `VITE_SXLM_TOKEN_CONTRACT_ID`, `VITE_STAKING_CONTRACT_ID`, etc.).
+For the frontend, set the same IDs with the `VITE_` prefix (e.g. `VITE_SXLM_TOKEN_CONTRACT_ID`, `VITE_STAKING_CONTRACT_ID`, etc.). See the full Frontend env table below.
+
+---
+
+## User Onboarding & Feedback
+
+- Google Form: https://docs.google.com/forms/d/e/1FAIpQLSevA3QkqnyWOymDeXeEPHITgTHsmLcHEo_JM6vv81Itg2vAiw/viewform?usp=publish-editor
+- Exported responses (Excel/Sheet, 23 users): https://docs.google.com/spreadsheets/d/1a2jN6JwswK5aW802jz-PXnpfvOoYtoDfCgmk5_4ctvk/edit?usp=sharing
+
+We are actively onboarding new mainnet users this cycle. Only users onboarded within the
+current review period are counted, per program guidelines — see Adoption History below.
+
+### Adoption History
+
+| Cycle | Users | Network | Notes |
+|---|---|---|---|
+| April 2026 | 36 | Testnet | Feature-voting / feedback phase (see `FEEDBACK_ANALYSIS.md`) |
+| Current cycle (July 2026) | 23 | **Mainnet** | Real staking activity only — verified on-chain, requirement of 20+ met |
+
+## Advanced Feature — Fee Sponsorship (Gasless Transactions)
+
+Implemented via Stellar fee-bump transactions: users sign their own transaction as usual,
+but a sponsor account covers the network fee by wrapping it in a fee-bump envelope. Users
+never pay a fee — only their intended stake amount leaves their wallet.
+
+- Frontend: "Gasless — we cover your network fee" toggle on the Stake action
+- Backend: `stello-frontend-live/api/sponsor-tx.js` (Vercel serverless function) builds,
+  signs, and submits the fee-bump transaction using a server-side sponsor key
+- Verified live on mainnet: [example gasless transaction ↗](https://stellar.expert/explorer/public/tx/b60e7006689408b28e358113f7bc42578c81c34af62182f8b3290ce92e9c8f37)
+
+## Security
+
+Self-review checklist covering access control, fund safety, arithmetic safety, and testing
+performed — see [`SECURITY_REVIEW.md`](./SECURITY_REVIEW.md) in this repository.
+
+## Ecosystem Contribution
+
+- Technical blog: https://medium.com/@jayantvaibhavspj/building-stello-a-liquid-staking-protocol-on-stellar-mainnet-12d5c36d2237
+- Tutorial: https://medium.com/@jayantvaibhavspj/tutorial-deploying-a-soroban-liquid-staking-contract-to-stellar-mainnet-fa54c1c21867
+
+### Next Phase (based on feedback)
+
+- Continue onboarding new mainnet users
+- Deploy LP Pool, Lending, and Governance contracts to mainnet
+- Move cooldown period to its production value once broader onboarding begins
+- Security review / audit pass
+- Improvement commit: `<add git commit link here once pushed>`
 
 ---
 
@@ -63,8 +128,8 @@ For the frontend, set the same IDs with the `VITE_` prefix (e.g. `VITE_SXLM_TOKE
 From the repository root:
 
 ```bash
-cd contract
-cargo build
+cd contracts
+stellar contract build
 ```
 
 Workspace members:
@@ -75,7 +140,7 @@ Workspace members:
 - `lp-pool` — XLM/sXLM liquidity pool
 - `governance` — parameter proposals and voting
 
-Deploy and configure contract IDs per your network (testnet/mainnet) and set the same IDs in backend and frontend environment variables.
+Deploy and configure contract IDs per your network (testnet/mainnet) and set the same IDs in backend and frontend environment variables. See `contracts/deploy.sh` for a scripted deployment flow.
 
 ### 2. Backend
 
@@ -107,6 +172,9 @@ npm run dev
 
 Default dev server: `http://localhost:5173`.
 
+A minimal standalone mainnet frontend (single HTML file, no build step) is also deployed at
+https://stello-mainnet.vercel.app/ — see `stello-frontend-live/index.html` in this repo.
+
 ---
 
 ## Environment Variables
@@ -118,7 +186,7 @@ Default dev server: `http://localhost:5173`.
 | `DATABASE_URL` | PostgreSQL connection string |
 | `REDIS_URL` | Redis connection string (event bus) |
 | `STELLAR_RPC_URL` | Soroban RPC endpoint |
-| `STELLAR_NETWORK_PASSPHRASE` | Network passphrase (e.g. Test SDF Network) |
+| `STELLAR_NETWORK_PASSPHRASE` | Network passphrase (e.g. Public Global Stellar Network) |
 | `STELLAR_HORIZON_URL` | Horizon API URL |
 | `SXLM_TOKEN_CONTRACT_ID` | Deployed sXLM token contract ID |
 | `STAKING_CONTRACT_ID` | Deployed staking contract ID |
@@ -140,7 +208,7 @@ Prefix with `VITE_` so Vite exposes them to the client:
 
 | Variable | Description |
 |----------|-------------|
-| `VITE_NETWORK_NAME` | e.g. `TESTNET` |
+| `VITE_NETWORK_NAME` | e.g. `PUBLIC` |
 | `VITE_NETWORK_PASSPHRASE` | Stellar network passphrase |
 | `VITE_HORIZON_URL` | Horizon URL |
 | `VITE_SOROBAN_RPC_URL` | Soroban RPC URL |
@@ -156,13 +224,14 @@ Prefix with `VITE_` so Vite exposes them to the client:
 ## Project Structure
 
 ```
-xlmLR/
-├── contract/                 # Soroban contracts (Rust workspace)
+stello_finance/
+├── contracts/                # Soroban contracts (Rust workspace)
 │   ├── sxlm-token/
 │   ├── staking/
 │   ├── lending/
 │   ├── lp-pool/
-│   └── governance/
+│   ├── governance/
+│   └── deploy.sh
 ├── backend/                  # Node.js API and services
 │   ├── prisma/
 │   │   ├── schema.prisma
@@ -225,8 +294,8 @@ xlmLR/
 ## Deployment
 
 - **Backend:** `backend/nixpacks.toml` defines build and start (Prisma generate, build, migrate deploy, then `node dist/index.js`). Use with Nixpacks or adapt for your platform.
-- **Frontend:** Build with `npm run build` and serve the `dist/` output with any static host; set `VITE_API_URL` to your backend URL.
-- **Contracts:** Deploy each contract to your target Stellar network and record contract IDs in backend and frontend env.
+- **Frontend:** Build with `npm run build` and serve the `dist/` output with any static host; set `VITE_API_URL` to your backend URL. A lightweight static mainnet frontend is also deployed via Vercel CLI from `stello-frontend-live/`.
+- **Contracts:** Deploy each contract to your target Stellar network with `contracts/deploy.sh` and record contract IDs in backend and frontend env. sXLM Token and Staking are live on mainnet; LP Pool, Lending, and Governance remain on testnet pending the next deployment cycle.
 
 ---
 
