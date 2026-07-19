@@ -81,6 +81,31 @@ current review period are counted, per program guidelines — see Adoption Histo
 | April 2026 | 36 | Testnet | Feature-voting / feedback phase (see `FEEDBACK_ANALYSIS.md`) |
 | Current cycle (July 2026) | 23 | **Mainnet** | Real staking activity only — verified on-chain, requirement of 20+ met |
 
+## User Guide — How to Use Stello (No Coding Required)
+
+This section is for **end users** trying the live app — not developers. For developer
+setup, see "Getting Started" further down.
+
+1. **Get a wallet:** Install the [Freighter browser extension](https://www.freighter.app),
+   create a wallet, and switch it to **Mainnet** in Freighter's settings.
+2. **Open the app:** Go to https://stello-mainnet.vercel.app
+3. **Connect:** Click "Connect Wallet" and approve the connection in Freighter.
+4. **Stake:**
+   - Go to the "Stake" tab, enter an XLM amount (even a tiny amount like `0.0001` works).
+   - Optionally check **"Gasless — we cover your network fee"** so you don't pay any
+     network fee at all.
+   - Click "Stake XLM" and approve the transaction in Freighter. You'll receive sXLM.
+5. **Unstake:**
+   - Go to the "Unstake" tab, enter the sXLM amount you want to withdraw (or click MAX).
+   - Click "Request Withdrawal" and approve in Freighter. This starts a cooldown.
+6. **Claim:**
+   - Under "My Withdrawals," your request appears automatically once you refresh —
+     no need to remember any ID.
+   - Once the cooldown ends, a "Claim" button appears next to it. Click it, approve in
+     Freighter, and your XLM is returned to your wallet.
+7. **Feedback:** After trying it, please fill out the short feedback form linked in
+   "User Onboarding & Feedback" above — it takes about a minute.
+
 ## Advanced Feature — Fee Sponsorship (Gasless Transactions)
 
 Implemented via Stellar fee-bump transactions: users sign their own transaction as usual,
@@ -108,7 +133,7 @@ performed — see [`SECURITY_REVIEW.md`](./SECURITY_REVIEW.md) in this repositor
 - Deploy LP Pool, Lending, and Governance contracts to mainnet
 - Move cooldown period to its production value once broader onboarding begins
 - Security review / audit pass
-- Improvement commit: `<add git commit link here once pushed>`
+- Improvement commit (this cycle's README/security/frontend updates): https://github.com/jayantvaibhavspj/stello-liquid-staking/commit/06dc1f3
 
 ---
 
