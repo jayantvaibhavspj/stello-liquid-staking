@@ -81,6 +81,11 @@ current review period are counted, per program guidelines — see Adoption Histo
 | April 2026 | 36 | Testnet | Feature-voting / feedback phase (see `FEEDBACK_ANALYSIS.md`) |
 | Current cycle (July 2026) | 23 | **Mainnet** | Real staking activity only — verified on-chain, requirement of 20+ met |
 
+Each of the 23 responses corresponds to a wallet address that actually interacted with
+the Staking contract on mainnet (deposit and/or withdrawal) — cross-checked against the
+[Staking contract's on-chain activity ↗](https://stellar.expert/explorer/public/contract/CAZX5E745IU525X6ZVFZCVWFXLRDGYAMYC7EALBAUHHW74HTLCBMQDAM),
+not just form submissions.
+
 ## User Guide — How to Use Stello (No Coding Required)
 
 This section is for **end users** trying the live app — not developers. For developer
