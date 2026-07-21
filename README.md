@@ -9,7 +9,7 @@ A liquid staking protocol for Stellar (XLM) built on Soroban. Users stake XLM to
 - Deployed live link (Mainnet) — https://stello-mainnet.vercel.app/
 - Live status — https://x.com/stello_fi
 - Twitter/X launch post — https://x.com/i/status/2078727429351416067
-- Demo video — [https://youtu.be/RfuaN6Cvu6g](https://drive.google.com/file/d/1qt6zEv1oUaIwH0-6EcnyfT0ScJUd-N42/view?usp=sharing)
+- Demo video — https://drive.google.com/file/d/1qt6zEv1oUaIwH0-6EcnyfT0ScJUd-N42/view?usp=sharing
 
 ## Architecture
 
